@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi telefon qo'shish</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 max-w-lg w-full">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Yangi telefon qo'shish</h1>
+            <p class="text-sm text-gray-500 mt-1">Katalogga yangi qurilma qo'shish uchun quyidagi formani to'ldiring.</p>
+        </div>
+
+        <form method="POST" class="space-y-5">
+            {% csrf_token %}
+
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1.5">Telefon nomi</label>
+                <input type="text" id="name" name="name" placeholder="Masalan: iPhone 15 Pro" 
+                       class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
+            </div>
+
+            <div>
+                <label for="brand" class="block text-sm font-medium text-gray-700 mb-1.5">Brend</label>
+                <input type="text" id="brand" name="brand" placeholder="Masalan: Apple" 
+                       class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
+            </div>
+
+            <div>
+                <label for="price" class="block text-sm font-medium text-gray-700 mb-1.5">Narxi ($)</label>
+                <input type="number" id="price" name="price" placeholder="Masalan: 999" 
+                       class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 mb-1.5">Tavsif (Description)</label>
+                <textarea id="description" name="description" rows="4" placeholder="Telefon xususiyatlari haqida batafsil ma'lumot..." 
+                          class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all resize-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <a href="{% url 'phone-list' %}" class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    Bekor qilish
+                </a>
+                <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors duration-200 cursor-pointer">
+                    Saqlash
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

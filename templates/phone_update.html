@@ -1,0 +1,13 @@
+<h1>Update Phone</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="name" value="{{ phone.name }}"><br><br>
+    <input name="brand" value="{{ phone.brand }}"><br><br>
+    <input name="price" value="{{ phone.price }}"><br><br>
+
+    <textarea name="description">{{ phone.description }}</textarea><br><br>
+
+    <button>Update</button>
+</form>
